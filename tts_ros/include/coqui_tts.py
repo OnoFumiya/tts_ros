@@ -7,7 +7,7 @@ from typing import Tuple
 import traceback
 
 # BaseTTSModelを継承するため、その定義をインポート
-from sobits_tts.include._base_tts import BaseTTSModel
+from tts_ros.include._base_tts import BaseTTSModel
 
 class CoquiTTSModel(BaseTTSModel):
     def __init__(self, node: Node, sample_rate: int):

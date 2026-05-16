@@ -8,7 +8,7 @@ echo "========================================"
 
 echo "[1/3] Installing piper..."
 pip3 install --upgrade piper-tts onnxruntime --break-system-packages
-MODEL_DIR="$HOME/.sobits_tts/piper"
+MODEL_DIR="$HOME/.tts_ros/piper"
 mkdir -p "$MODEL_DIR"
 
 

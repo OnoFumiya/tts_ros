@@ -2,7 +2,7 @@ from setuptools import find_packages, setup
 import os
 from glob import glob
 
-package_name = 'sobits_tts'
+package_name = 'tts_ros'
 
 data_files = [
     ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
@@ -36,8 +36,8 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'tts_action_server = sobits_tts.tts_action_server:main',
-            'tts_action_client = sobits_tts.tts_action_client:main',
+            'tts_action_server = tts_ros.tts_action_server:main',
+            'tts_action_client = tts_ros.tts_action_client:main',
         ],
     },
 )

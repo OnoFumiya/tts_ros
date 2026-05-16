@@ -11,7 +11,7 @@ from piper.config import SynthesisConfig
 import piper.download_voices as piper_dl
 
 from rclpy.node import Node
-from sobits_tts.include._base_tts import BaseTTSModel
+from tts_ros.include._base_tts import BaseTTSModel
 
 class PiperTTSModel(BaseTTSModel):
     def __init__(self, node: Node, sample_rate: int):
@@ -27,7 +27,7 @@ class PiperTTSModel(BaseTTSModel):
 
         if '/' not in raw_model_path:
             model_name = raw_model_path.replace('.onnx', '')
-            model_path_str = os.path.expanduser(f'~/.sobits_tts/piper/{model_name}.onnx')
+            model_path_str = os.path.expanduser(f'~/.tts_ros/piper/{model_name}.onnx')
         else:
             model_path_str = os.path.expanduser(raw_model_path)
 
@@ -40,7 +40,7 @@ class PiperTTSModel(BaseTTSModel):
                 raise RuntimeError(f"Piper model not found at {model_path} (Auto-download disabled for full path).")
 
             model_name = raw_model_path.replace('.onnx', '')
-            download_dir = Path(os.path.expanduser("~/.sobits_tts/piper"))
+            download_dir = Path(os.path.expanduser("~/.tts_ros/piper"))
             download_dir.mkdir(parents=True, exist_ok=True)
 
             self._logger.warn(f"[Piper] Model '{model_name}' not found. Downloading...")

@@ -13,7 +13,7 @@ from huggingface_hub import hf_hub_download
 import huggingface_hub.file_download as fd
 
 from typing import Tuple
-from sobits_tts.include._base_tts import BaseTTSModel
+from tts_ros.include._base_tts import BaseTTSModel
 
 class KokoroTTSModel(BaseTTSModel):
     def __init__(self, node: Node, sample_rate: int):

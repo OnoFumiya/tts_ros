@@ -14,14 +14,14 @@ import site
 import sys
 from ament_index_python.packages import get_package_share_directory
 
-from sobits_tts.include._base_tts import BaseTTSModel
+from tts_ros.include._base_tts import BaseTTSModel
 
 class OpenaudioTTSModel(BaseTTSModel):
     def __init__(self, node: Node, sample_rate: int):
         super().__init__(node, sample_rate)
-        share_dir = get_package_share_directory('sobits_tts')
+        share_dir = get_package_share_directory('tts_ros')
         package_path = os.path.join(os.path.abspath(os.path.join(share_dir, '..', '..', '..', '..')),
-                                        'src', 'sobits_tts')
+                                        'src', 'tts_ros')
         self.api_server_path = self._find_api_server_path()
         self.llama_checkpoint_path = os.path.join(package_path, 'install', 'checkpoints', 'openaudio-s1-mini')
         self.decoder_checkpoint_path = os.path.join(package_path, 'install', 'checkpoints', 'openaudio-s1-mini', 'codec.pth')

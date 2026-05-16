@@ -9,7 +9,7 @@ import io
 from typing import Tuple
 import time 
 
-from sobits_tts.include._base_tts import BaseTTSModel
+from tts_ros.include._base_tts import BaseTTSModel
 from rubyinserter import add_ruby # 日本語特有の処理（ルビ挿入など）に使用
 
 class ParlerTTSModel(BaseTTSModel):

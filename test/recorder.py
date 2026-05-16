@@ -24,9 +24,9 @@ PULSEAUDIO_SOURCE_NAME_PATTERN = re.compile(r'^\s*(?:Name|名前):\s*(.+)\s*$')
 PULSEAUDIO_SAMPLE_SPEC_PATTERN = re.compile(r'^\s*(?:Sample Specification|サンプル仕様):\s*(\S+)\s+(\d+)ch\s+(\d+)Hz')
 
 try:
-    SPEECH_SOBITS_TTS_SHARE_DIR = get_package_share_directory('sobits_tts')
-    AUDIO_OUTPUT_DIR = os.path.normpath(os.path.join(SPEECH_SOBITS_TTS_SHARE_DIR, '..', '..', '..', '..',
-                                                'src', 'sobits_tts', 'soundfile'))
+    SPEECH_TTS_ROS_SHARE_DIR = get_package_share_directory('tts_ros')
+    AUDIO_OUTPUT_DIR = os.path.normpath(os.path.join(SPEECH_TTS_ROS_SHARE_DIR, '..', '..', '..', '..',
+                                                'src', 'tts_ros', 'soundfile'))
 except Exception:
     logger.warning("Using current directory for audio output.")
     AUDIO_OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test')

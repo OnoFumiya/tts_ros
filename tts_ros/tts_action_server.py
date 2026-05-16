@@ -11,10 +11,10 @@ import subprocess
 from ament_index_python.packages import get_package_share_directory
 from rclpy.executors import MultiThreadedExecutor
 
-from sobits_interfaces.action import TextToSpeech
+from nekomimi_bot_interfaces.action import TextToSpeech
 from rclpy.action import ActionServer, GoalResponse, CancelResponse
 
-from sobits_tts.include._base_tts import BaseTTSModel
+from tts_ros.include._base_tts import BaseTTSModel
 
 class TTSActionServer(Node):
     def __init__(self):
@@ -33,7 +33,7 @@ class TTSActionServer(Node):
         self._mixer_initialized = False
 
         try:
-            self.save_dir = os.path.join(get_package_share_directory('sobits_tts'), 'soundfile')
+            self.save_dir = os.path.join(get_package_share_directory('tts_ros'), 'soundfile')
             self.output_filename = 'output.wav'
             self.output_filepath = os.path.join(self.save_dir, self.output_filename)
 
@@ -46,7 +46,7 @@ class TTSActionServer(Node):
         self.get_logger().info(f"Audio files will be saved to: {self.save_dir}")
 
         try:
-            module_path = f'sobits_tts.include.{self.tts_name}_tts'
+            module_path = f'tts_ros.include.{self.tts_name}_tts'
             tts_model_module = importlib.import_module(module_path)
 
             model_class_name = f"{self.tts_name.capitalize()}TTSModel"
@@ -239,6 +239,13 @@ class TTSActionServer(Node):
             with open(self.output_filepath, 'wb') as f:
                 f.write(audio_buffer.getvalue())
             self.get_logger().info(f"Audio successfully saved to: {self.output_filepath}")
+
+            pygame.mixer.get_init()
+            dummy_output_filepath = os.path.join(get_package_share_directory('nekomimi_bot_bringup'), 'sound_files', 'dummy.wav')
+            pygame.mixer.music.load(dummy_output_filepath)
+            pygame.mixer.music.set_volume(1.0)
+            pygame.mixer.music.play()
+            time.sleep(0.1)
 
             pygame.mixer.music.load(self.output_filepath)
             pygame.mixer.music.set_volume(1.0)

@@ -9,15 +9,15 @@ from typing import Tuple
 from ament_index_python.packages import get_package_share_directory
 from voicevox_core.blocking import Onnxruntime, OpenJtalk, Synthesizer, VoiceModelFile
 
-from sobits_tts.include._base_tts import BaseTTSModel
+from tts_ros.include._base_tts import BaseTTSModel
 
 
 class VoicevoxTTSModel(BaseTTSModel):
     def __init__(self, node: Node, sample_rate: int):
         super().__init__(node, sample_rate) 
-        share_dir = get_package_share_directory('sobits_tts')
+        share_dir = get_package_share_directory('tts_ros')
         package_path = os.path.join(os.path.abspath(os.path.join(share_dir, '..', '..', '..', '..')),
-                                    'src', 'sobits_tts')
+                                    'src', 'tts_ros')
         
         onnx_path = os.path.join(package_path, 'install', 'voicevox_core', 'onnxruntime', 'lib', 'libvoicevox_onnxruntime.so.1.17.3')
         self.dict_path = os.path.join(package_path, 'install', 'voicevox_core', 'dict', 'open_jtalk_dic_utf_8-1.11')

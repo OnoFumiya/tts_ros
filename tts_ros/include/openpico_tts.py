@@ -7,7 +7,7 @@ import wave
 import io
 import tempfile
 from typing import Tuple
-from sobits_tts.include._base_tts import BaseTTSModel
+from tts_ros.include._base_tts import BaseTTSModel
 
 class OpenpicoTTSModel(BaseTTSModel):
     """

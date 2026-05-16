@@ -18,7 +18,7 @@ def generate_launch_description():
     )
     reference_audio_path_arg = DeclareLaunchArgument(
         'reference_audio_path',
-        default_value='/home/sobits/colcon_ws/src/sobits_tts/soundfile/record.wav', 
+        default_value='/home/sobits/colcon_ws/src/tts_ros/soundfile/record.wav', 
         description='Path to the reference audio file for OpenAudioTTS.'
     )
     reference_text_arg = DeclareLaunchArgument(
@@ -105,7 +105,7 @@ def generate_launch_description():
     )       
     
     tts_server_node = Node(
-        package='sobits_tts',
+        package='tts_ros',
         executable='tts_action_server',
         name='tts_action_server',
         namespace=LaunchConfiguration('namespace'),                

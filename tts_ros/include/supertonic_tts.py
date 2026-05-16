@@ -12,7 +12,7 @@ import onnxruntime as ort
 
 from typing import Tuple
 from ament_index_python.packages import get_package_share_directory
-from sobits_tts.include._base_tts import BaseTTSModel
+from tts_ros.include._base_tts import BaseTTSModel
 
 class SupertonicTTSModel(BaseTTSModel):
     _env_registered = False
@@ -63,7 +63,7 @@ class SupertonicTTSModel(BaseTTSModel):
             self.base_path = opt_path
             self._logger.info(f"[Supertonic] Using model from system path: {self.base_path}")
         else:
-            self.base_path = os.path.expanduser("~/colcon_ws/src/sobits_tts/install/supertonic")
+            self.base_path = os.path.expanduser("~/colcon_ws/src/tts_ros/install/supertonic")
             self._logger.warn(f"[Supertonic] /opt path not found. Falling back to: {self.base_path}")
         
         try:

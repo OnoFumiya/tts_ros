@@ -1,4 +1,3 @@
-# sobits_tts/include/_base_tts.py
 from abc import ABC, abstractmethod
 from typing import Tuple
 import io
