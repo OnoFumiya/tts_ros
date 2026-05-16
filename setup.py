@@ -27,13 +27,19 @@ setup(
     version='0.0.0',
     packages=find_packages(exclude=['test']),
     data_files=data_files,
+    package_data={'': ['py.typed']}, ###
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='sobits',
     maintainer_email='f22hakuti@gmail.com',
     description='TTS package for ROS 2',
     license='BSD-3-Clause',
-    tests_require=['pytest'],
+    # tests_require=['pytest'], ###
+    extras_require={  ###
+        'test': [     ###
+            'pytest', ###
+        ],            ###
+    },                ###
     entry_points={
         'console_scripts': [
             'tts_action_server = tts_ros.tts_action_server:main',

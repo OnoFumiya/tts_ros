@@ -99,6 +99,7 @@ class TTSActionServer(Node):
     def goal_callback(self, goal_request):
         self.get_logger().debug(f"Received goal request with text: '{goal_request.text}'")
         if not self._mixer_initialized or self._tts_model_instance is None:
+            print("\033[31mWHY:", self._mixer_initialized, self._tts_model_instance, "\033[0m")
             self.get_logger().error("Mixer or TTS not initialized. Rejecting goal.")
             return GoalResponse.REJECT
         return GoalResponse.ACCEPT
